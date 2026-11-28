@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPS Caminhoneiro Brasil</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101c29;color:white;font-family:Arial}
+header{background:#172b3e;padding:18px;font-weight:bold;font-size:19px}
+header small{display:block;color:#e5a72e;font-size:12px;margin-top:5px}
+main{padding:14px}
+input,select{width:100%;padding:13px;margin:7px 0;border-radius:8px;border:1px solid #52677a;background:#203448;color:white}
+label{font-size:13px;color:#cbd5df}
+button{width:100%;padding:15px;background:#e5a72e;color:#172333;border:0;border-radius:8px;font-weight:bold;margin-top:12px}
+#map{height:55vh;min-height:350px;border-radius:12px;margin-top:15px}
+.info{font-size:12px;color:#b8c7d5;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+🚛 GPS CAMINHONEIRO BRASIL
+<small>NAVEGAÇÃO PARA VEÍCULOS PESADOS</small>
+</header>
+<main>
+<h3>Planejar viagem</h3>
+<label>Origem</label>
+<input id="origem" placeholder="Cidade de saída">
+<label>Destino</label>
+<input id="destino" placeholder="Cidade de chegada">
+<label>Tipo de veículo</label>
+<select id="veiculo">
+<option>Caminhão</option>
+<option>Carreta</option>
+<option>Bitrem</option>
+<option>Rodotrem</option>
+</select>
+<label>Altura do veículo (metros)</label>
+<input type="number" id="altura" placeholder="Ex.: 4.40">
+<label>Peso total (toneladas)</label>
+<input type="number" id="peso" placeholder="Ex.: 57">
+<button onclick="planejar()">PROCURAR ROTA</button>
+<p id="aviso" class="info">Mapa nacional demonstrativo. O cálculo de rotas para veículos pesados será integrado posteriormente.</p>
+<div id="map"></div>
+<p class="info">GPS Caminhoneiro Brasil • Projeto em desenvolvimento</p>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const mapa=L.map('map').setView([-14.2,-51.9],4);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+attribution:'© OpenStreetMap contributors',
+maxZoom:19
+}).addTo(mapa);
+
+function planejar(){
+let origem=document.getElementById('origem').value;
+let destino=document.getElementById('destino').value;
+if(!origem||!destino){
+document.getElementById('aviso').innerText='Digite a origem e o destino.';
+return;
+}
+document.getElementById('aviso').innerText=
+'Pedido registrado: '+origem+' até '+destino+
+'. O cálculo de rotas para caminhões ainda está em desenvolvimento.';
+}
+</script>
+</body>
+</html>
